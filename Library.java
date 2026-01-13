@@ -11,4 +11,9 @@ class Library implements GameInventory
     {
         this.gamesOwned.add(game);
     }
+    //Delete a game
+    @Override
+    public void removeGame(Game game) {
+        this.gamesOwned.remove(game);
+    }
 }

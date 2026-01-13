@@ -13,8 +13,15 @@ class GamePlatform
     
 
     //Fonction to login
-    public void login(String pseudo, String password)
+    public void login()
     {
+        String pseudo;
+        String password;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Saisissez le pseudo:");
+        pseudo = sc.nextLine();
+        System.out.println("Saisissez le mot de passe:");
+        password = sc.nextLine();
         for(User testUser : listUser)
         {
             if(testUser.pseudo.equals(pseudo) && testUser.userAccount.passWord.equals(password))
@@ -44,6 +51,6 @@ class GamePlatform
         User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
         //Add User in the List
         listUser.add(currentUser);
-        System.out.println("Inscription réussie pour : " + pseudo);
+        System.out.println("Inscription reussie pour : " + pseudo);
     }
 }
