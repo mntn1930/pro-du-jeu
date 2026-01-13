@@ -4,13 +4,13 @@ public class News implements Subject{
     
     private String title;
     private String description;
-    private ArrayList<Game> observers;
+    private ArrayList<Observer> observers = new ArrayList<Observer>();
 
     public News(){
         this.title = null;
         this.description = null;
     }
-    public News(String title, String description, ArrayList<Game> observers){
+    public News(String title, String description, ArrayList<Observer> observers){
 
         this.title = title;
         this.description = description;

@@ -1,5 +1,5 @@
 interface GameInventory
 {
-    public void addGame();
-    public void removeGame();
+    public void addGame(Game game);
+    public void removeGame(Game game);
 }
