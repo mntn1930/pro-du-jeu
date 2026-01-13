@@ -28,4 +28,6 @@ public class GameCatalog implements Observer, GameInventory{
     public void removeGame(Game game){
         gameList.remove(game);
     }
+
+    //Fonction to display the GameCatlog
 }
