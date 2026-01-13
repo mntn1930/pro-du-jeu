@@ -1,0 +1,49 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.UUID;
+import java.time.LocalDate;
+
+class GamePlatform
+{
+    private User currentUser;
+    private List<User> listUser = new ArrayList<User>();
+    //GameCatalog listGame;
+
+    
+
+    //Fonction to login
+    public void login(String pseudo, String password)
+    {
+        for(User testUser : listUser)
+        {
+            if(testUser.pseudo.equals(pseudo) && testUser.userAccount.passWord.equals(password))
+            {
+                this.currentUser = testUser;
+                System.out.println("Bienvenue " + testUser.pseudo);
+            }
+        }
+    }
+    //Create new User
+    public void register()
+    {
+        String pseudo;
+        String mdp;
+        String email;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Saisissez le pseudo:");
+        pseudo = sc.nextLine();
+        System.out.println("Saisissez votre email:");
+        email = sc.nextLine();
+        System.out.println("Saisissez le mot de passe:");
+        mdp = sc.nextLine();
+
+        Account newAccount = new Account(email, mdp);
+        
+        //Create User
+        User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
+        //Add User in the List
+        listUser.add(currentUser);
+        System.out.println("Inscription réussie pour : " + pseudo);
+    }
+}

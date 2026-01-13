@@ -11,7 +11,7 @@ abstract class Game
     boolean subscription;
     String studio;
     String kind;
-    //Gamestate state;
+    //GameState state;
 
     public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind)
     {
