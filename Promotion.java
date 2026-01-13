@@ -11,7 +11,7 @@ public class Promotion implements Subject{
     private double value;
     private String title;
 
-    public Promotion(ArrayList<Game> games, LocalDate startDate, LocalDate endDate, double value, String title, List<Observer> observers){
+    public Promotion(ArrayList<Game> games, LocalDate startDate, LocalDate endDate, double value, String title, ArrayList observers){
         this.games = games;
         this.startDate = startDate;
         this.endDate = endDate;
