@@ -1,5 +1,4 @@
 
-
 class Account
 {
     String email;
