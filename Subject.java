@@ -1,6 +1,6 @@
 public interface Subject {
     
-    public void notifyObservers();
-    public void addObserver(Observer o);
-    public void removeObserver(Observer o);
+    void notifyObservers();
+    void addObserver(Observer o);
+    void removeObserver(Observer o);
 }
