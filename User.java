@@ -8,20 +8,18 @@ class User
     LocalDate registerDate;
     Account userAccount;
     double currentAccount;
-    Library library;
 
-    public User(String pseudo, UUID idUser, LocalDate registerDate, Account userAccount, double currentAccount, Library library)
+    public User(String pseudo, UUID idUser, LocalDate registerDate, Account userAccount, double currentAccount)
     {
         this.pseudo = pseudo;
         this.idUser = idUser;
         this.registerDate = registerDate;
         this.userAccount = userAccount;
         this.currentAccount = currentAccount;
-        this.library = library;
     }
 
     //Method buy a changer*
-    public void buy(Game game) throws GameAlreadyOwnedException
+    public void buy(Game game)
     {
         if(currentAccount-game.price<0)
         {
