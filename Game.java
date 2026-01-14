@@ -11,9 +11,10 @@ abstract class Game
     boolean subscription;
     String studio;
     String kind;
+    int lifeTime;
     //GameState state;
 
-    public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind)
+    public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind, int lifeTime)
     {
         this.id = id;
         this.title = title;
@@ -23,6 +24,7 @@ abstract class Game
         this.subscription = subscription;
         this.studio = studio;
         this.kind = kind;
+        this.lifeTime = lifeTime;
     }
 
     //Getter
@@ -37,6 +39,6 @@ abstract class Game
 
     public String display()
     {
-        return "id: "+id+" title: "+title+" releaseDate: "+releaseDate+" price:"+price+" Nombre Joueurs: "+nbPlayers+" subscription: "+subscription+" studio: "+studio+" Kind: "+kind;
+        return " title: "+title+" releaseDate: "+releaseDate+" price:"+price+" Nombre Joueurs: "+nbPlayers+" subscription: "+subscription+" studio: "+studio+" Kind: "+kind+" Lifetime: "+lifeTime;
     }
 }
