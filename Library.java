@@ -32,4 +32,7 @@ class Library implements GameInventory<Game>
             }
         }
     }
+    public List<Game> getGamesOwned(){
+        return gamesOwned;
+    }
 }

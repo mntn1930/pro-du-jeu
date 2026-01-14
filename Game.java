@@ -70,4 +70,7 @@ abstract class Game
     public void setLifeTime(int value){
         this.lifeTime = value;
     }
+    public double getPrice(){
+        return price;
+    }
 }
