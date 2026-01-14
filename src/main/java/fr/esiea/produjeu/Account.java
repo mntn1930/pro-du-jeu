@@ -1,0 +1,13 @@
+
+
+class Account
+{
+    String email;
+    String passWord;
+
+    public Account(String email, String passWord)
+    {
+        this.email= email;
+        this.passWord = passWord;
+    }
+}
