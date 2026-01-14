@@ -22,7 +22,7 @@ public class GameCatalog implements Observer, GameInventory{
     @Override
     public void addGame(Game game){
         gameList.add(game);
-        System.out.println("jeu ajouter");
+        System.out.println("jeu");
     }
 
     @Override
@@ -35,7 +35,7 @@ public class GameCatalog implements Observer, GameInventory{
     {
         for(Game game: this.gameList)
         {
-            System.out.println(game.display());
+            game.display();
         }
     }
 }
