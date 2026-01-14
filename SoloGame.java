@@ -4,14 +4,14 @@ import java.util.UUID;
 class SoloGame extends Game
 {
     //Constructeur
-    public SoloGame(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind) {
+    public SoloGame(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind, int lifeTime) {
         // Appelle le constructeur de Game
-        super(id, title, releaseDate, price, nbPlayers, subscription, studio, kind);
+        super(id, title, releaseDate, price, nbPlayers, subscription, studio, kind, lifeTime);
     }
     
     @Override
-    public String Display()
+    public String toString()
     {
-        return "Jeu solo" +"id: "+id+"+ title: "+title+" releaseDate: "+releaseDate+" price:"+price+" Nombre Joueurs: "+nbPlayers+" subscription: "+subscription+" studio: "+studio+" Kind: "+kind;
+        return "Jeu solo"+" title: "+title+" releaseDate: "+releaseDate+" price:"+price+" Nombre Joueurs: "+nbPlayers+" subscription: "+subscription+" studio: "+studio+" Kind: "+kind+"LifeTime: "+lifeTime;
     }
 }

@@ -1,6 +1,7 @@
 import java.util.ArrayList;
+import java.util.List;
 
-public class GameCatalog implements Observer, GameInventory{
+public class GameCatalog implements Observer, GameInventory<Game>{
 
     private ArrayList<Game> gameList = new ArrayList<>();
     
@@ -44,11 +45,22 @@ public class GameCatalog implements Observer, GameInventory{
     }
 
     //Fonction to display the GameCatalog
-    public void displayCatalog()
+    @Override
+    public void displayInventory(List<Game> gameList)
     {
-        for(Game game: this.gameList)
+        if(this.gameList.isEmpty())
         {
-            game.display();
+            System.out.println("Votre bibliothèque est vide");
+        }
+        else
+        {
+            for(Game g: gameList)
+            {
+                System.out.println(g.toString());
+            }
         }
     }
+    public void displayCatalog() {
+    this.displayInventory(this.gameList); // On appelle votre fonction avec la liste privée
+}
 }

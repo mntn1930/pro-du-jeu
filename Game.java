@@ -15,7 +15,7 @@ abstract class Game
     public boolean available;
     public boolean onSale;
 
-    public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind)
+    public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind, int lifeTime)
     {
         this.id = id;
         this.title = title;
@@ -27,6 +27,7 @@ abstract class Game
         this.kind = kind;
         this.available = true;
         this.onSale = false;
+        this.lifeTime= lifeTime;
     }
 
     //Getter

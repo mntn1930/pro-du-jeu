@@ -22,5 +22,16 @@ public class Main {
         {
             platform.login();
         }
+
+        //Create game
+        /*UUID idrock = UUID.randomUUID();
+        SoloGame rock = new SoloGame(idrock,"Rock", LocalDate.now(), 20, 1,false, "Gimly", "inde", 10);
+        GameCatalog gameCatalog = new GameCatalog();
+        gameCatalog.addGame(rock);
+        commande = scanner.nextLine();
+        if(commande.equals("g"))
+        {
+            gameCatalog.displayCatalog();
+        }*/
     }
 }
