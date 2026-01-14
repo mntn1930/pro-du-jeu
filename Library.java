@@ -18,10 +18,18 @@ class Library implements GameInventory<Game>
     }
     //Display the library of the User
     @Override
-    public void displayCatalog() 
+    public void displayInventory(List<Game> gamesOwned)
     {
-        System.out.println("--- Ma Bibliothèque Personnelle ---");
-        //Appel de la fonction implémenter pour afficher
-        displayInventory(this.gamesOwned);
+        if(gamesOwned.isEmpty())
+        {
+            System.out.println("Votre bibliothèque est vide");
+        }
+        else
+        {
+            for(Game g: gamesOwned)
+            {
+                System.out.println(g.toString());
+            }
+        }
     }
 }

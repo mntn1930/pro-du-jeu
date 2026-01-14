@@ -37,7 +37,7 @@ abstract class Game
         return title;
     }
 
-    public String display()
+    public String toString()
     {
         return " title: "+title+" releaseDate: "+releaseDate+" price:"+price+" Nombre Joueurs: "+nbPlayers+" subscription: "+subscription+" studio: "+studio+" Kind: "+kind+" Lifetime: "+lifeTime;
     }
