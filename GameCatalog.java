@@ -5,18 +5,31 @@ public class GameCatalog implements Observer, GameInventory{
     private ArrayList<Game> gameList = new ArrayList<>();
     
     @Override
-    public void updateGames(ArrayList<Game> games){
-        
+    public void updateGames(Promotion prom){
+        for(Game game : prom.getGames()){
+            if(game.isOnSale()){
+                System.out.println(game.getTitle() + " est déjà en promotion !!");
+            }
+            else{
+                game.setOnSale(prom.getValue());
+            }
+        }
     }
     
     @Override
-    public void update(){
-
+    public void update(News news){
+        System.out.println(news.getTitle());
+        System.out.println(news.getDescription());
     }
 
     @Override
     public void updatePurchase(ArrayList<Game> games){
-
+        for(Game game : games){
+            game.setLifeTime(game.getLifeTime() - 1);
+            if(!game.isAvailable()){
+                gameList.remove(game);
+            }
+        }
     }
 
     @Override

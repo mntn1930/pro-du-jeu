@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public interface Observer {
     
-    public void updateGames(ArrayList<Game> games);
-    public void update();
-    public void updatePurchase(ArrayList<Game> games);
+    void updateGames(Promotion prom);
+    void update(News news);
+    void updatePurchase(ArrayList<Game> games);
 }

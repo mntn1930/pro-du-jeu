@@ -13,15 +13,6 @@ public class Promotion implements Subject{
     private double value;
     private String title;
 
-    public Promotion(ArrayList<Game> games, LocalDate startDate, LocalDate endDate, double value, String title, ArrayList<Observer> observers){
-        this.games = games;
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.value = value;
-        this.title = title;
-        this.observers = observers;
-    }
-
     @Override
     public void addObserver(Observer o){
         observers.add(o);
@@ -35,8 +26,23 @@ public class Promotion implements Subject{
     @Override
     public void notifyObservers(){
         for(Observer o : observers){
-            o.updateGames(games);
+            o.updateGames(this);
         }
     }
+    public Promotion(ArrayList<Game> games, LocalDate startDate, LocalDate endDate, double value, String title, ArrayList<Observer> observers){
+        this.games = games;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.value = value;
+        this.title = title;
+        this.observers = observers;
+        notifyObservers();
+    } 
 
+    public ArrayList<Game> getGames(){
+        return this.games;
+    }
+    public double getValue(){
+        return this.value;
+    }
 }
