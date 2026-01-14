@@ -1,7 +1,7 @@
 import java.util.List;
 import java.util.ArrayList;
 
-class Library implements GameInventory
+class Library implements GameInventory<Game>
 {
     private List<Game> gamesOwned = new ArrayList<>();
 
@@ -15,5 +15,21 @@ class Library implements GameInventory
     @Override
     public void removeGame(Game game) {
         this.gamesOwned.remove(game);
+    }
+    //Display the library of the User
+    @Override
+    public void displayInventory(List<Game> gamesOwned)
+    {
+        if(gamesOwned.isEmpty())
+        {
+            System.out.println("Votre bibliothèque est vide");
+        }
+        else
+        {
+            for(Game g: gamesOwned)
+            {
+                System.out.println(g.toString());
+            }
+        }
     }
 }

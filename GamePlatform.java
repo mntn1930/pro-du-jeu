@@ -46,9 +46,10 @@ class GamePlatform
         mdp = sc.nextLine();
 
         Account newAccount = new Account(email, mdp);
+        Library newLibrary = new Library();
         
         //Create User
-        User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
+        User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10, newLibrary);
         //Add User in the List
         listUser.add(currentUser);
         System.out.println("Inscription reussie pour : " + pseudo);
