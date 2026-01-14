@@ -6,18 +6,7 @@ public class News implements Subject{
     private String description;
     private ArrayList<Observer> observers = new ArrayList<Observer>();
 
-    public News(){
-        this.title = null;
-        this.description = null;
-    }
-    public News(String title, String description, ArrayList<Observer> observers){
-
-        this.title = title;
-        this.description = description;
-        this.observers = observers;
-    }
-
-    @Override
+     @Override
     public void addObserver(Observer o){
         observers.add(o);
     }
@@ -30,7 +19,27 @@ public class News implements Subject{
     @Override
     public void notifyObservers(){
         for(Observer o : observers){
-            o.update();
+            o.update(this);
         }
+    }
+    
+    public News(){
+        this.title = null;
+        this.description = null;
+    }
+    public News(String title, String description, ArrayList<Observer> observers){
+
+        this.title = title;
+        this.description = description;
+        this.observers = observers;
+        notifyObservers();
+    }
+
+   
+    public String getTitle(){
+        return this.title;
+    }
+    public String getDescription(){
+        return this.description;
     }
 }
