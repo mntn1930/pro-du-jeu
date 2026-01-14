@@ -4,7 +4,7 @@ public class News implements Subject{
     
     private String title;
     private String description;
-    private ArrayList<Observer> observers = new ArrayList<Observer>();
+    private ArrayList<Observer> observers = new ArrayList<>();
 
      @Override
     public void addObserver(Observer o){

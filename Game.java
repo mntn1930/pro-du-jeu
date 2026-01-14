@@ -12,15 +12,10 @@ abstract class Game
     boolean subscription;
     String studio;
     String kind;
-<<<<<<< HEAD
-    boolean available;
-    boolean onSale;
-=======
-    int lifeTime;
-    //GameState state;
->>>>>>> main
+    public boolean available;
+    public boolean onSale;
 
-    public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind, int lifeTime)
+    public Game(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind)
     {
         this.id = id;
         this.title = title;
@@ -30,21 +25,16 @@ abstract class Game
         this.subscription = subscription;
         this.studio = studio;
         this.kind = kind;
-<<<<<<< HEAD
         this.available = true;
         this.onSale = false;
-=======
-        this.lifeTime = lifeTime;
->>>>>>> main
     }
 
     //Getter
-    public UUID getId()
-    {
+    public UUID getId(){
         return id;
     }
-    public String getTitle()
-    {
+
+    public String getTitle(){
         return title;
     }
 

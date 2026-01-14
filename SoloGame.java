@@ -8,6 +8,7 @@ class SoloGame extends Game
         // Appelle le constructeur de Game
         super(id, title, releaseDate, price, nbPlayers, subscription, studio, kind);
     }
+    
     @Override
     public String Display()
     {

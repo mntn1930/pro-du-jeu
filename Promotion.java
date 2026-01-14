@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class Promotion implements Subject{
     
-    private ArrayList<Observer> observers = new ArrayList<Observer>();
+    private ArrayList<Observer> observers = new ArrayList<>();
     private ArrayList<Game> games;
     private LocalDate startDate;
     private LocalDate endDate;
