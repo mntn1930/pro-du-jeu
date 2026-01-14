@@ -49,7 +49,7 @@ class GamePlatform
         Library newLibrary = new Library();
         
         //Create User
-        User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10, newLibrary);
+        User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
         //Add User in the List
         listUser.add(currentUser);
         System.out.println("Inscription reussie pour : " + pseudo);
