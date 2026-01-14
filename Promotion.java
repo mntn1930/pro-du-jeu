@@ -1,17 +1,19 @@
 
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+
 public class Promotion implements Subject{
     
-    private ArrayList<Observer> observers;
+    private ArrayList<Observer> observers = new ArrayList<Observer>();
     private ArrayList<Game> games;
     private LocalDate startDate;
     private LocalDate endDate;
     private double value;
     private String title;
 
-    public Promotion(ArrayList<Game> games, LocalDate startDate, LocalDate endDate, double value, String title, ArrayList observers){
+    public Promotion(ArrayList<Game> games, LocalDate startDate, LocalDate endDate, double value, String title, ArrayList<Observer> observers){
         this.games = games;
         this.startDate = startDate;
         this.endDate = endDate;
