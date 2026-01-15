@@ -55,6 +55,56 @@ public class Main {
         }
 
     }
+    public static void playProcess(GamePlatform platform) 
+    {
+        if (!platform.isLoggedIn()) 
+        {
+            System.out.println("Erreur : Vous devez être connecté pour jouer.");
+            return;
+        }
+
+        Scanner sc = new Scanner(System.in);
+        User joueur = platform.getCurrentUser();
+    
+        // 1. Affichage des jeux possédés
+        System.out.println("\n--- VOS JEUX POSSÉDÉS ---");
+        joueur.getLibrary().displayInventory(joueur.getLibrary().getGamesOwned());
+    
+        // 2. Sélection du jeu
+        System.out.println("À quel jeu voulez-vous jouer ? (Entrez le nom)");
+        String jeuChoisi = sc.nextLine();
+    
+        // 3. Vérification de la possession
+        boolean gameCheck = false;
+        for (Game g : joueur.getLibrary().getGamesOwned()) 
+        {
+            if (g.getTitle().equalsIgnoreCase(jeuChoisi)) 
+            {
+                gameCheck = true;
+                break;
+            }
+        }
+
+        // 4. Blocage si le jeu n'est pas possédé
+        if (gameCheck) 
+        {
+            System.out.println("Lancement de [" + jeuChoisi + "] en cours...");
+        
+            int xpGagne = 25;
+            joueur.addExperience(xpGagne);
+            platform.save(); // Sauvegarde le niveau et l'XP dans le JSON
+        
+            System.out.println("Session terminée ! + " + xpGagne + " XP.");
+            System.out.println("Statut : Niveau " + joueur.getLevel() + " (" + joueur.getExperience() + " XP)");
+        
+            java.util.logging.Logger.getLogger(Main.class.getName())
+            .info("PROGRESSION : " + joueur.getPseudo() + " a gagné " + xpGagne + " XP sur " + jeuChoisi);
+        } 
+        else 
+        {
+            System.out.println("Erreur : Vous ne possédez pas le jeu '" + jeuChoisi + "'. Achetez-le d'abord !");
+        }
+    }
     public static void main(String[] args) 
     {
         //Engine startup
@@ -102,6 +152,7 @@ public class Main {
                         System.out.println("b: Acheter un jeu");
                     }
                     System.out.println("g: Voir le catalogue de jeux"); 
+                    System.out.println("q: Entrer dans le jeu");
                     System.out.println("x. Quitter");
                     System.out.print("Votre choix : ");
                     break;
@@ -130,6 +181,9 @@ public class Main {
                     break;
                 case "x":
                     System.out.println("Merci d'avoir utilisé PRO DU JEU. Au revoir !");
+                    break;
+                case "q":
+                    playProcess(platform);
                     break;
                 default:
                     System.out.println("Choix invalide.");
