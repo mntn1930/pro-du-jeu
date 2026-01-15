@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class Game
 {
     UUID id;
@@ -32,7 +34,9 @@ public class Game
         this.onSale = false;
         this.lifeTime= lifeTime;
     }
+    public Game(){
 
+    }
     //Getter
     public UUID getId(){
         return id;
@@ -47,11 +51,14 @@ public class Game
         return " title: "+title+" releaseDate: "+releaseDate+" price:"+price+" Nombre Joueurs: "+nbPlayers+" subscription: "+subscription+" studio: "+studio+" Kind: "+kind+" Lifetime: "+lifeTime;
     }
 
+    @JsonIgnore
     public boolean isAvailable(){
         if(this.lifeTime <= 0)
             return false;
         return true;
     }
+    
+    @JsonIgnore
     public boolean isOnSale(){
         return this.onSale;
     }

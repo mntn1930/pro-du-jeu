@@ -10,8 +10,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class Library implements GameInventory<Game>
 {
-    private final ObjectMapper mapper = new ObjectMapper();
-    private final File fichier = new File("library.json");
+    private final  ObjectMapper mapper = new ObjectMapper();
+    private final  File fichier = new File("library.json");
 
     private List<Game> gamesOwned;
 
@@ -56,7 +56,6 @@ public class Library implements GameInventory<Game>
                     fichier,
                     new TypeReference<List<Game>>() {}
                 );
-
             }
         } catch (Exception e) {
             throw new RuntimeException("Erreur de chargement JSON", e);

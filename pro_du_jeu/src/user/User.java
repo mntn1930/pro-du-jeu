@@ -3,6 +3,8 @@ import catalog.Library;
 import exception.GameAlreadyOwnedException;
 import exception.InsufficientFundsException;
 import game.Game;
+
+import java.io.File;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -20,6 +22,8 @@ public class User
     double currentAccount;
     Library library = new Library();
     PaymentMethod method;
+    private int experience = 0;
+    private int level = 1;
 
     public User(String pseudo, UUID idUser, LocalDate registerDate, Account userAccount, double currentAccount)
     {
@@ -29,6 +33,8 @@ public class User
         this.userAccount = userAccount;
         this.currentAccount = currentAccount;
         this.method = null;
+        this.experience = 0;
+        this.level = 1;
     }
     public User(){
 
@@ -76,5 +82,24 @@ public class User
     public Library getLibrary(){
         return this.library;
     }
-
+    public void addExperience(int amount) 
+    {
+        this.experience += amount;
+        
+        // Logique : on monte de niveau tous les 100 XP
+        int calculatedLevel = (this.experience / 100) + 1;
+        
+        if (calculatedLevel > this.level) {
+            this.level = calculatedLevel;
+            System.out.println("FÉLICITATIONS ! " + this.pseudo + " passe au niveau " + this.level + " !");
+        }
+    }
+    public int getExperience() 
+    { 
+        return experience; 
+    }
+    public int getLevel() 
+    { 
+        return level; 
+    }
 }

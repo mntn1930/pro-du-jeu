@@ -38,20 +38,21 @@ public class GamePlatform
         pseudo = sc.nextLine();
         System.out.println("Saisissez le mot de passe:");
         password = sc.nextLine();
+        boolean found = false;
         for(User testUser : listUser)
         {
             if(testUser.getPseudo().equals(pseudo) && testUser.getUserAccount().getPassWord().equals(password))
             {
                 this.currentUser = testUser;
-                LOGGER.info("Connexion réussie : " + pseudo);
+                LOGGER.info("Connexion reussie : " + pseudo);
                 System.out.println("Bienvenue " + testUser.getPseudo());
+                found = true;
                 break;
             }
-            else
-            {
-                LOGGER.warning("Échec de connexion pour le pseudo : " + pseudo);
-                System.out.println("Utilisateur inexistant");
-            }
+        }
+        if (!found) 
+        {
+            System.out.println("Erreur : Pseudo ou mot de passe incorrect.");
         }
     }
     
@@ -74,7 +75,7 @@ public class GamePlatform
         return new ArrayList<>();
     }
 
-    private void save(){
+    public void save(){
         try {
             mapper.writerWithDefaultPrettyPrinter()
                   .writeValue(fichier, listUser);
