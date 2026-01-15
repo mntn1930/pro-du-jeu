@@ -6,16 +6,24 @@ import java.util.UUID;
 import journalisation.*;
 
 import catalog.Library;
+import game.Game;
 import user.Account;
 import user.User;
 import java.util.logging.Logger;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.File;
 import java.time.LocalDate;
 
 public class GamePlatform
 {
+    private final ObjectMapper mapper = new ObjectMapper();
+    private final File fichier = new File("users.json");
+
     private User currentUser = null;
-    private List<User> listUser = new ArrayList<User>();
+    private List<User> listUser;
     //GameCatalog listGame;
 
     private static final Logger LOGGER = Logger.getLogger(GamePlatform.class.getName());
@@ -46,6 +54,41 @@ public class GamePlatform
             }
         }
     }
+    
+    public GamePlatform(){
+        this.listUser = loadFromFile();
+    }
+
+    private List<User> loadFromFile(){
+        try {
+            if(fichier.exists()){
+                return mapper.readValue(
+                    fichier,
+                    new TypeReference<List<User>>() {}
+                );
+
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Erreur de chargement JSON", e);
+        }
+        return new ArrayList<>();
+    }
+
+    private void save(){
+        try {
+            mapper.writerWithDefaultPrettyPrinter()
+                  .writeValue(fichier, listUser);
+        } catch (Exception e) {
+            throw new RuntimeException("Erreur sauvegarde JSON", e);
+        }
+    }
+
+    public void addUser(User user)
+    {
+        this.listUser.add(user);
+        save();
+    }
+
     //Create new User
     public void register()
     {
@@ -65,7 +108,7 @@ public class GamePlatform
         //Create User
         User newUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
         //Add User in the List
-        listUser.add(newUser);
+        addUser(newUser);
         System.out.println("Inscription reussie pour : " + pseudo);
     }
 

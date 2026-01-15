@@ -1,0 +1,6 @@
+{
+  "nom" : "Ali",
+  "notes" : [ 12.5, 14.0, 9.5, 16.0 ],
+  "moyenne" : 13.0,
+  "admis" : true
+}

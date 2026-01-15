@@ -28,6 +28,12 @@ public class User
         this.library = new Library();
         this.method = null;
     }
+    public User(){
+
+    }
+    public UUID getIdUser(){
+        return this.idUser;
+    }
     public double getCurrentAccount(){
         return currentAccount;
     }
@@ -64,4 +70,6 @@ public class User
     {
         return this.userAccount;
     }
+  
+
 }

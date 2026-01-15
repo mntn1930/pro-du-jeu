@@ -9,8 +9,14 @@ public class Account
         this.email= email;
         this.passWord = passWord;
     }
+    public Account(){
+
+    }
     public String getPassWord()
     {
         return this.passWord;
+    }
+    public String getEmail(){
+        return this.email;
     }
 }

@@ -1,7 +1,15 @@
-import java.util.Scanner;
-import platform.GamePlatform;
 import catalog.*;
+import exception.GameAlreadyOwnedException;
+import exception.InsufficientFundsException;
+import game.SoloGame;
+import java.time.LocalDate;
+import java.util.Scanner;
+import java.util.UUID;
 import journalisation.LogConfig;
+import payment.CardPayment;
+import platform.GamePlatform;
+import user.Account;
+import user.User;
 
 public class Main {
     public static void main(String[] args) 
@@ -12,6 +20,13 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         String commande = "";
         GameCatalog gameCatalog = new GameCatalog();
+        UUID u1 = UUID.randomUUID();
+        SoloGame fortnite = new SoloGame(u1, "fortnitet", LocalDate.now(), 5.0, 1, false, "1d", "guerre", 10);
+        Account compte = new Account("trb@gmail.com", "bonjour");
+        User user = new User("trf",u1,LocalDate.now(),compte,15.0);
+        CardPayment card = new CardPayment();
+        user.setMethod(card);
+        gameCatalog.addGame(fortnite);
 
         System.out.println("=== BIENVENUE SUR PRO DU JEU ===");
         
@@ -51,6 +66,13 @@ public class Main {
                     gameCatalog.displayCatalog();
                     break;
                 case "b":
+                    try {
+                        user.buy(fortnite);
+                    } catch (GameAlreadyOwnedException e) {
+                        System.out.println("déja acheté");
+                    } catch (InsufficientFundsException e){
+                        System.out.println("pas assez d'argent");
+                    }
                     break;
                 case "x":
                     System.out.println("Merci d'avoir utilisé PRO DU JEU. Au revoir !");

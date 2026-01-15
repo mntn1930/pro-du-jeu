@@ -1,0 +1,19 @@
+[ {
+  "pseudo" : "toure",
+  "idUser" : "360d7fed-4cf9-4ba7-bba1-f7cf19b5b4c0",
+  "userAccount" : {
+    "email" : "toure@gmail.com",
+    "passWord" : "trezd"
+  },
+  "points" : 0,
+  "currentAccount" : 10.0
+}, {
+  "pseudo" : "daniel",
+  "idUser" : "4a7ac396-5a74-4bae-803a-5f6caa19e522",
+  "userAccount" : {
+    "email" : "daniel@gmail.com",
+    "passWord" : "trezd"
+  },
+  "points" : 0,
+  "currentAccount" : 10.0
+} ]
