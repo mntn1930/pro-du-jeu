@@ -1,5 +1,9 @@
+package subject;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
+import catalog.Observer;
+import game.Game;
 
 
 public class Promotion implements Subject{

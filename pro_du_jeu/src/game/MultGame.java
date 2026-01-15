@@ -1,7 +1,8 @@
+package game;
 import java.time.LocalDate;
 import java.util.UUID;
 
-class MultGame extends Game
+public class MultGame extends Game
 {
     boolean onlineMode;
 

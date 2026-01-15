@@ -1,7 +1,13 @@
+package user;
+import catalog.Library;
+import exception.GameAlreadyOwnedException;
+import exception.InsufficientFundsException;
+import game.Game;
 import java.time.LocalDate;
 import java.util.UUID;
+import payment.PaymentMethod;
 
-class User
+public class User
 {
     String pseudo;
     UUID idUser;
@@ -48,6 +54,10 @@ class User
             method.pay(this, game.getPrice());
             library.addGame(game);
         }
+    }
+
+    public String getPseudo(){
+        return this.pseudo;
     }
 
 }

@@ -1,4 +1,6 @@
-class GameAlreadyOwnedException extends Exception
+package exception;
+
+public class GameAlreadyOwnedException extends Exception
 {
     public GameAlreadyOwnedException(String title)
     {

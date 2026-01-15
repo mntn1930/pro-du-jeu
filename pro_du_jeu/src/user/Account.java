@@ -1,4 +1,5 @@
-class Account
+package user;
+public class Account
 {
     String email;
     String passWord;

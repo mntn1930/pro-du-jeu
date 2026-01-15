@@ -1,10 +1,16 @@
+package platform;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.util.UUID;
+
+import catalog.Library;
+import user.Account;
+import user.User;
+
 import java.time.LocalDate;
 
-class GamePlatform
+public class GamePlatform
 {
     private User currentUser;
     private List<User> listUser = new ArrayList<User>();
@@ -24,10 +30,10 @@ class GamePlatform
         password = sc.nextLine();
         for(User testUser : listUser)
         {
-            if(testUser.pseudo.equals(pseudo) && testUser.userAccount.passWord.equals(password))
+            if(testUser.getPseudo().equals(pseudo) && testUser.userAccount.passWord.equals(password))
             {
                 this.currentUser = testUser;
-                System.out.println("Bienvenue " + testUser.pseudo);
+                System.out.println("Bienvenue " + testUser.getPseudo());
             }
         }
     }

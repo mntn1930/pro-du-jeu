@@ -1,4 +1,6 @@
-class InsufficientFundsException extends Exception
+package exception;
+
+public class InsufficientFundsException extends Exception
 {
     private double missingAmount;
 

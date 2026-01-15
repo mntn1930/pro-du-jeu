@@ -1,6 +1,10 @@
+package catalog;
+
 import java.util.List;
 
-interface GameInventory<T>
+import game.Game;
+
+ public interface GameInventory<T>
 {
     public void addGame(Game game);
     public void removeGame(Game game);

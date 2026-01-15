@@ -1,7 +1,11 @@
+package catalog;
 import java.util.List;
+
+import game.Game;
+
 import java.util.ArrayList;
 
-class Library implements GameInventory<Game>
+public class Library implements GameInventory<Game>
 {
     private List<Game> gamesOwned = new ArrayList<>();
 

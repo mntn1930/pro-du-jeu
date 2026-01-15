@@ -1,4 +1,7 @@
+package subject;
 import java.util.ArrayList;
+
+import catalog.Observer;
 
 public class News implements Subject{
     

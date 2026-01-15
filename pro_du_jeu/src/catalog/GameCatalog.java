@@ -1,5 +1,9 @@
+package catalog;
+import game.Game;
 import java.util.ArrayList;
 import java.util.List;
+import subject.News;
+import subject.Promotion;
 
 public class GameCatalog implements Observer, GameInventory<Game>{
 

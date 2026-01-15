@@ -1,7 +1,8 @@
+package game;
 import java.time.LocalDate;
 import java.util.UUID;
 
-class SoloGame extends Game
+public class SoloGame extends Game
 {
     //Constructeur
     public SoloGame(UUID id, String title, LocalDate releaseDate, double price, int nbPlayers, boolean subscription, String studio, String kind, int lifeTime) {

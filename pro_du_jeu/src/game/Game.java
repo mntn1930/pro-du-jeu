@@ -1,7 +1,9 @@
+package game;
+
 import java.time.LocalDate;
 import java.util.UUID;
 
-abstract class Game
+public abstract class Game
 {
     UUID id;
     String title;

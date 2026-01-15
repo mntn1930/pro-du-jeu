@@ -1,5 +1,12 @@
+package subject;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
+import catalog.Observer;
+import exception.GameAlreadyOwnedException;
+import exception.InsufficientFundsException;
+import game.Game;
+import user.User;
 
 public class Purchase implements Subject{
     

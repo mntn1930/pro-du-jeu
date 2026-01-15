@@ -1,4 +1,9 @@
+package catalog;
 import java.util.ArrayList;
+
+import game.Game;
+import subject.News;
+import subject.Promotion;
 
 public interface Observer {
     
