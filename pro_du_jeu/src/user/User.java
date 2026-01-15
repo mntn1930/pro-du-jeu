@@ -56,8 +56,13 @@ public class User
         }
     }
 
-    public String getPseudo(){
+    public String getPseudo()
+    {
         return this.pseudo;
+    }
+    public Account getUserAccount()
+    {
+        return this.userAccount;
     }
 
 }
