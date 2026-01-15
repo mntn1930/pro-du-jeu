@@ -30,10 +30,14 @@ public class GamePlatform
         password = sc.nextLine();
         for(User testUser : listUser)
         {
-            if(testUser.getPseudo().equals(pseudo) && testUser.userAccount.passWord.equals(password))
+            if(testUser.getPseudo().equals(pseudo) && testUser.getUserAccount().getPassWord().equals(password))
             {
                 this.currentUser = testUser;
                 System.out.println("Bienvenue " + testUser.getPseudo());
+            }
+            else
+            {
+                System.out.println("Utilisateur inexistant");
             }
         }
     }
