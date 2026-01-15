@@ -1,4 +1,5 @@
 [ {
+<<<<<<< HEAD
   "pseudo" : "t",
   "idUser" : "95db50ee-ddcc-4d95-b34f-dbce77be892e",
   "userAccount" : {
@@ -9,4 +10,16 @@
   "currentAccount" : 10.0,
   "experience" : 0,
   "level" : 1
+=======
+  "pseudo" : "a",
+  "idUser" : "8bd31f90-b786-4623-9a2e-7ecf7fc8288c",
+  "userAccount" : {
+    "email" : "a",
+    "passWord" : "a"
+  },
+  "points" : 0,
+  "currentAccount" : 5.0,
+  "experience" : 300,
+  "level" : 4
+>>>>>>> dad3ac31675bca278b35a4b723d1a859113bd9b1
 } ]
