@@ -1,12 +1,12 @@
 [ {
-  "pseudo" : "retou",
-  "idUser" : "1bd4234e-7685-4610-9dc9-7e0e59ef17fa",
+  "pseudo" : "t",
+  "idUser" : "95db50ee-ddcc-4d95-b34f-dbce77be892e",
   "userAccount" : {
-    "email" : "retou@gmail.com",
-    "passWord" : "trezd"
+    "email" : "t",
+    "passWord" : "t"
   },
   "points" : 0,
   "currentAccount" : 10.0,
-  "experience" : 125,
-  "level" : 2
+  "experience" : 0,
+  "level" : 1
 } ]
