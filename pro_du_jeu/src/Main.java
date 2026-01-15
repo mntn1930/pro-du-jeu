@@ -1,11 +1,13 @@
 import java.util.Scanner;
 import platform.GamePlatform;
 import catalog.*;
+import journalisation.LogConfig;
 
 public class Main {
     public static void main(String[] args) 
     {
         //Engine startup
+        LogConfig.init();
         GamePlatform platform = new GamePlatform();
         Scanner scanner = new Scanner(System.in);
         String commande = "";
@@ -36,6 +38,14 @@ public class Main {
                     platform.login();
                     break;
                 case "a":
+                    if (platform.isLoggedIn()) 
+                    {
+                        System.out.println("Bibliothèque de " + platform.getCurrentUser().getPseudo() + ":");
+                    } 
+                    else 
+                    {
+                        System.out.println("Erreur : Vous devez être connecté pour accéder à votre bibliothèque.");
+                    }
                     break;
                 case "g":
                     gameCatalog.displayCatalog();
