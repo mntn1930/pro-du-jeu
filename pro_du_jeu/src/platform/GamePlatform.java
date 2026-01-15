@@ -3,20 +3,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.util.UUID;
+import journalisation.*;
 
 import catalog.Library;
 import user.Account;
 import user.User;
+import java.util.logging.Logger;
 
 import java.time.LocalDate;
 
 public class GamePlatform
 {
-    private User currentUser;
+    private User currentUser = null;
     private List<User> listUser = new ArrayList<User>();
     //GameCatalog listGame;
 
-    
+    private static final Logger LOGGER = Logger.getLogger(GamePlatform.class.getName());
 
     //Fonction to login
     public void login()
@@ -33,10 +35,13 @@ public class GamePlatform
             if(testUser.getPseudo().equals(pseudo) && testUser.getUserAccount().getPassWord().equals(password))
             {
                 this.currentUser = testUser;
+                LOGGER.info("Connexion réussie : " + pseudo);
                 System.out.println("Bienvenue " + testUser.getPseudo());
+                break;
             }
             else
             {
+                LOGGER.warning("Échec de connexion pour le pseudo : " + pseudo);
                 System.out.println("Utilisateur inexistant");
             }
         }
@@ -56,12 +61,20 @@ public class GamePlatform
         mdp = sc.nextLine();
 
         Account newAccount = new Account(email, mdp);
-        Library newLibrary = new Library();
         
         //Create User
-        User currentUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
+        User newUser = new User(pseudo, UUID.randomUUID(), LocalDate.now(), newAccount, 10);
         //Add User in the List
-        listUser.add(currentUser);
+        listUser.add(newUser);
         System.out.println("Inscription reussie pour : " + pseudo);
+    }
+
+    public boolean isLoggedIn() 
+    {
+        return currentUser != null;
+    }
+    public User getCurrentUser() 
+    {
+        return currentUser;
     }
 }
