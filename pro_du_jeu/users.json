@@ -1,10 +1,12 @@
 [ {
-  "pseudo" : "toure",
-  "idUser" : "81656b9e-cd37-4c02-be84-6d6b1b579a42",
+  "pseudo" : "a",
+  "idUser" : "8bd31f90-b786-4623-9a2e-7ecf7fc8288c",
   "userAccount" : {
-    "email" : "toure@gmail.com",
-    "passWord" : "trezd"
+    "email" : "a",
+    "passWord" : "a"
   },
   "points" : 0,
-  "currentAccount" : 10.0
+  "currentAccount" : 5.0,
+  "experience" : 300,
+  "level" : 4
 } ]
