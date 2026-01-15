@@ -39,8 +39,12 @@ public class GameCatalog implements Observer, GameInventory<Game>{
 
     @Override
     public void addGame(Game game){
-        gameList.add(game);
-        System.out.println("jeu");
+        if(!gameList.contains(game)){
+            gameList.add(game);
+        }
+        else{
+            System.out.println("Le jeu est déjà présent dans le catalogue");
+        }
     }
 
     @Override
@@ -65,6 +69,13 @@ public class GameCatalog implements Observer, GameInventory<Game>{
         }
     }
     public void displayCatalog() {
-    this.displayInventory(this.gameList); // On appelle votre fonction avec la liste privée
-}
+        this.displayInventory(this.gameList); // On appelle votre fonction avec la liste privée
+    }
+    public Game findByName(String title){
+        for(Game game :  gameList){
+            if(game.getTitle().equals(title))
+                return game;
+        }
+        return null;
+    }
 }

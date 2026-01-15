@@ -13,7 +13,7 @@ public class Library implements GameInventory<Game>
     private final ObjectMapper mapper = new ObjectMapper();
     private final File fichier = new File("library.json");
 
-    private List<Game> gamesOwned = new ArrayList<>();
+    private List<Game> gamesOwned;
 
     public Library(){
         this.gamesOwned = loadFromFile();

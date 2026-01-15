@@ -1,9 +1,10 @@
 package game;
 
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 
-public abstract class Game
+public class Game
 {
     UUID id;
     String title;
@@ -75,4 +76,20 @@ public abstract class Game
     public double getPrice(){
         return price;
     }
+
+    @Override
+    public boolean equals(Object o){
+        if(this == o)
+            return true;
+        if(getClass() != o.getClass() || o == null)
+            return false;
+        Game other = (Game)o;
+        return Objects.equals(this.id, other.getId())&&Objects.equals(title, other.getTitle());
+    }
+
+    @Override 
+    public int hashCode(){
+        return Objects.hash(id,title);
+    }
+
 }

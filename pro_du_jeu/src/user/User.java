@@ -5,6 +5,9 @@ import exception.InsufficientFundsException;
 import game.Game;
 import java.time.LocalDate;
 import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import payment.PaymentMethod;
 
 public class User
@@ -15,7 +18,7 @@ public class User
     Account userAccount;
     int points;
     double currentAccount;
-    Library library;
+    Library library = new Library();
     PaymentMethod method;
 
     public User(String pseudo, UUID idUser, LocalDate registerDate, Account userAccount, double currentAccount)
@@ -25,7 +28,6 @@ public class User
         this.registerDate = registerDate;
         this.userAccount = userAccount;
         this.currentAccount = currentAccount;
-        this.library = new Library();
         this.method = null;
     }
     public User(){
@@ -70,6 +72,9 @@ public class User
     {
         return this.userAccount;
     }
-  
+    @JsonIgnore
+    public Library getLibrary(){
+        return this.library;
+    }
 
 }
